@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: abonix-platform
+  jpa:
+    hibernate:
+      # Temporary: Hibernate validates before Modulith creates event_publication.
+      # Step 7 moves the table into Flyway; restore `validate` then.
+      ddl-auto: none
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          # Temporary: Modulith creates event_publication itself.
+          # Step 7 turns this off and moves the table into Flyway.
+          enabled: true
